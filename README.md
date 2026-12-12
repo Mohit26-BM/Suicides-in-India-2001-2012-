@@ -21,6 +21,10 @@ An interactive dashboard of police-recorded suicides in 35 states and union terr
 * Hover any chart for exact figures, or view it as a table.
 * Use it on a computer, tablet or phone.
 
+## Excel version
+
+[Download the Excel dashboard](workbook/Suicides%20in%20India%202001-2012%20-%20Dashboard.xlsx?raw=true). It needs activated desktop Excel for the filters to work.
+
 ## Read with care
 
 These are police-recorded cases, not all deaths. Counts are not rates and do not show risk. Causes and professions for West Bengal in 2012 are missing from the source. The dashboard's About page lists the other limits and the sources.
