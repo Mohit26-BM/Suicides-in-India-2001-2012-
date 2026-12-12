@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suicides in India, 2001–2012</title>
+<meta name="description" content="Interactive dashboard of police-recorded suicides in India, 2001–2012 (National Crime Records Bureau).">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b2638'/%3E%3Cpath d='M3 13V8h2v5zm4 0V3h2v10zm4 0V6h2v7z' fill='%2327b3a0'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="rail" aria-label="Sections">
+  <button data-page="overview" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"/></svg><span>Overview</span>
+  </button>
+  <button data-page="people">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm8 1a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM2 20a7 7 0 0 1 14 0H2Zm15 0a9 9 0 0 0-2-5.6A5 5 0 0 1 22 19v1h-5Z"/></svg><span>Causes</span>
+  </button>
+  <button data-page="map">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.4 8 12 8 12s8-6.600 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg><span>Map</span>
+  </button>
+  <button data-page="about">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1.2 15h-2.4v-6.500h2.4V17Zm0-8.500h-2.4V6.200h2.4v2.3Z"/></svg><span>About</span>
+  </button>
+</nav>
+
+<div class="shell">
+  <header class="top">
+    <div>
+      <h1>Suicides in India <small>2001–2012</small></h1>
+      <p>Police-recorded cases in 35 states and union territories · National Crime Records Bureau</p>
+    </div>
+    <p class="help">Need to talk? Tele-MANAS <a href="tel:14416">14416</a> or <a href="tel:18008914416">1800-89-14416</a><br>Free, 24×7 · Emergency <a href="tel:112">112</a></p>
+  </header>
+
+  <div class="filterbar" id="filterbar">
+    <button type="button" class="filtertoggle" aria-expanded="false" aria-controls="filters">Filters</button>
+    <form id="filters" onsubmit="return false">
+      <label>From<select id="f-from"></select></label>
+      <label>To<select id="f-to"></select></label>
+      <fieldset>
+        <legend>Gender</legend>
+        <div class="seg" id="f-gender">
+          <button type="button" data-v="-1">All</button><button type="button" data-v="0">Female</button><button type="button" data-v="1">Male</button>
+        </div>
+      </fieldset>
+      <label>Age group<select id="f-age"></select></label>
+      <label>Region<select id="f-region"></select></label>
+      <label class="wide">State or union territory<select id="f-state"></select></label>
+      <button type="button" id="reset">Reset</button>
+    </form>
+    <div class="chips" id="chips" aria-live="polite"></div>
+  </div>
+
+  <main>
+    <section class="kpis" id="kpis" aria-label="Key figures"></section>
+
+    <section class="page" data-page="overview">
+      <div class="card span12 insights">
+        <h2>What stands out in this selection</h2>
+        <ul id="insights"></ul>
+      </div>
+      <div class="card span12" data-chart="trend">
+        <div class="head">
+          <div><h2>Year by year</h2><p>Click a year to filter everything to it. Click it again to clear.</p></div>
+          <div class="seg small" id="trend-measure"><button type="button" data-v="count">Cases</button><button type="button" data-v="rate">Per 100,000</button></div>
+        </div>
+        <div class="plot" style="height:280px"></div>
+      </div>
+      <div class="card span4" data-chart="gender">
+        <div class="head"><div><h2>Gender</h2><p>Click a slice to filter.</p></div></div>
+        <div class="plot" style="height:280px"></div>
+      </div>
+      <div class="card span8" data-chart="age">
+        <div class="head"><div><h2>Age group</h2><p>Largest group highlighted. Click a column to filter.</p></div></div>
+        <div class="plot" style="height:280px"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="people" hidden>
+      <p class="note span12">The source counts causes, means, education, marital status and profession separately, so these charts follow the filters above but cannot filter one another.</p>
+      <div class="card span6" data-chart="causes">
+        <div class="head"><div><h2>Top 10 recorded causes</h2><p>Grey bars say nothing about the cause (not known, or other).</p></div></div>
+        <div class="plot" style="height:380px"></div>
+      </div>
+      <div class="card span6" data-chart="means">
+        <div class="head"><div><h2>Means</h2><p>Seven broad types; larger tiles, more cases. Hover or open the table for small ones.</p></div></div>
+        <div class="plot" style="height:380px"></div>
+      </div>
+      <div class="card span7" data-chart="education">
+        <div class="head"><div><h2>Education</h2><p>Larger tiles, more cases. Hover or open the table for small ones.</p></div></div>
+        <div class="plot" style="height:320px"></div>
+      </div>
+      <div class="card span5" data-chart="social">
+        <div class="head"><div><h2>Marital status</h2><p>Share of recorded cases.</p></div></div>
+        <div class="plot" style="height:320px"></div>
+      </div>
+      <div class="card span12" data-chart="profession">
+        <div class="head"><div><h2>Profession</h2><p>Cases recorded under each profession.</p></div></div>
+        <div class="plot" style="height:400px"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="map" hidden>
+      <div class="card span8" data-chart="map">
+        <div class="head">
+          <div><h2>Where</h2><p>Click a state to filter. Click it again to clear.</p></div>
+          <div class="seg small" id="map-measure"><button type="button" data-v="rate">Per 100,000</button><button type="button" data-v="count">Cases</button></div>
+        </div>
+        <div class="plot" style="height:600px"></div>
+        <div class="maplegend" id="map-legend"></div>
+        <div class="small-places" id="small-places"></div>
+      </div>
+      <div class="card span4" data-chart="ranking">
+        <div class="head"><div><h2 id="ranking-title">Highest rates</h2><p>Top 12 for the selected years.</p></div></div>
+        <div class="plot" style="height:660px"></div>
+      </div>
+    </section>
+
+    <section class="page" data-page="about" hidden>
+      <div class="card span12 prose">
+        <h2>Read these numbers with care</h2>
+        <ul>
+          <li><b>Police records, not all deaths.</b> Attempting suicide was a punishable offence in India in these years, so recording is incomplete and uneven between states.</li>
+          <li><b>A cause is what the police wrote down,</b> not a clinical finding. About a third are “not known” or “other”.</li>
+          <li><b>Missing data.</b> Causes and professions for West Bengal in 2012 are absent from the source. They are not zero.</li>
+          <li><b>The source disagrees with itself</b> in places: profession totals differ from the other tables in 96 state, year and gender blocks.</li>
+          <li><b>Counts are not rates.</b> A large state records more cases because more people live there. Compare states by rate.</li>
+          <li><b>Rates are estimates.</b> Population figures come from the 2001 and 2011 Censuses; other years are interpolated. There are no age or gender rates.</li>
+          <li>Nothing here shows cause and effect.</li>
+        </ul>
+        <h2>Sources</h2>
+        <ul>
+          <li>Suicide counts: National Crime Records Bureau, <i>Accidental Deaths and Suicides in India</i>, 2001–2012.</li>
+          <li>Population: Census of India 2001 (as tabulated on Wikipedia) and 2011 (Government of Puducherry statistics page).</li>
+          <li>State outlines: <a href="https://github.com/datameet/maps" rel="noopener">DataMeet India</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>, simplified. Telangana and Ladakh are shown inside Andhra Pradesh and Jammu &amp; Kashmir, as in 2001–2012.</li>
+          <li>Charts: <a href="https://echarts.apache.org/" rel="noopener">Apache ECharts</a>.</li>
+        </ul>
+        <h2>Writing about this data</h2>
+        <p>These are records of deaths. Please avoid sensational framing and detail about methods, and include support contacts if you share the charts.</p>
+      </div>
+    </section>
+
+    <p class="caveat">Police-recorded cases, not all deaths. Counts are not rates and do not show risk. <button type="button" data-goto="about">Read the limitations</button></p>
+  </main>
+</div>
+
+<noscript><p class="noscript">This dashboard needs JavaScript.</p></noscript>
+<script src="vendor/echarts.min.js"></script>
+<script src="data.js"></script>
+<script src="india.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
